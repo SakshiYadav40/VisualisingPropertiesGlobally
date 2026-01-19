@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Housing Map">
+        <div style="padding: 16px;">
+            
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <div style="text-align: center; padding: 20px;">
+                    <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                    <div>Loading houses...</div>
+                </div>
+            </template>
+
+            <!-- Map -->
+            <template if:true={mapMarkers.length}>
+                <lightning-map
+                    map-markers={mapMarkers}
+                    zoom-level="10"
+                    list-view="visible"
+                    show-header="true"
+                    style="height: 500px;">
+                </lightning-map>
+                <div style="text-align: center; margin-top: 10px;">
+                    Showing {mapMarkers.length} houses
+                </div>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div style="background: #ffb75d; padding: 12px; border-radius: 4px; margin-top: 12px;">
+                    <strong>Note:</strong> {error}
+                </div>
+            </template>
+
+            <!-- No Data -->
+            <template if:false={mapMarkers.length}>
+                <template if:false={isLoading}>
+                    <div style="text-align: center; padding: 40px;">
+                        No houses available to display.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
